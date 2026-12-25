@@ -42,7 +42,7 @@ button.on{background:#2f6fb4;color:#fff}
 </style></head><body>
 <div id="view"></div>
 <div id="title"><h1>校园文创<span class="o">3D</span>展廊</h1><br><p>AI 生成 3D 资产 · 网页交互作品</p></div>
-<div id="tools"><button id="auto" type="button">自动旋转</button><button id="exportBtn" type="button">导出GLB</button><button id="reset" type="button">全景</button></div>
+<div id="tools"><button id="auto" type="button">自动旋转</button><button id="reset" type="button">全景</button></div>
 <div id="card"><button id="close" type="button" aria-label="关闭">×</button><h2 id="cname"></h2><div class="en" id="cen"></div><p id="cintro"></p><div class="meta" id="cmeta"></div></div>
 <div id="colors"><div class="lab">换配色 · <b id="schemeName">天空蓝</b></div><div id="swatches"></div></div>
 <div id="tabs"></div>
@@ -5008,7 +5008,7 @@ function buildMug(){
  [[-.72,.42,.5],[-.58,.55,1.2],[.68,.5,2.1]].forEach(function(p){
   var bean=mesh(new THREE.SphereGeometry(.09,16,12),std(0x5a3820,.5),p[0],.16,p[1],'咖啡豆');
   bean.scale.set(1,.55,1.35);bean.rotation.y=p[2];g.add(bean);});
- /* 热气（不导出） */
+ /* 热气 */
  var steam=new THREE.Group();steam.name='热气';
  for(var i=0;i<5;i++){
   var s=mesh(new THREE.SphereGeometry(.09,14,10),
@@ -5124,98 +5124,6 @@ renderer.domElement.addEventListener('pointerup',function(e){
  for(var i=0;i<exhibits.length;i++){
   if(ray.intersectObject(exhibits[i].group,true).length){focusExhibit(i,true);return;}}});
 
-/* ---------- GLB 导出 ---------- */
-function exportGLB(group){
- group.updateWorldMatrix(true,true);
- var inv=new THREE.Matrix4().copy(group.matrixWorld).invert();
- var meshes=[];group.traverse(function(o){if(o.isMesh&&!o.userData.noExport)meshes.push(o);});
- var chunks=[],binLen=0,views=[],accessors=[],materials=[],matMap={},images=[],textures=[],nodes=[],gmeshes=[];
- function pad4(n){return (4-n%4)%4;}
- function addView(bytes,target){
-  var p=pad4(binLen);if(p){chunks.push(new Uint8Array(p));binLen+=p;}
-  var idx=views.length;
-  views.push({buffer:0,byteOffset:binLen,byteLength:bytes.byteLength,
-   target:target||undefined});
-  chunks.push(bytes);binLen+=bytes.byteLength;return idx;}
- function addAccessor(arr,type,compType){
-  var bytes=new Uint8Array(arr.buffer,arr.byteOffset,arr.byteLength);
-  var bv=addView(bytes,compType===5125?34963:34962);
-  var ncomp={SCALAR:1,VEC2:2,VEC3:3}[type];
-  var acc={bufferView:bv,componentType:compType,count:arr.length/ncomp,type:type};
-  if(type==='VEC3'&&compType===5126){
-   var mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
-   for(var i=0;i<arr.length;i+=3)for(var k=0;k<3;k++){
-    mn[k]=Math.min(mn[k],arr[i+k]);mx[k]=Math.max(mx[k],arr[i+k]);}
-   acc.min=mn;acc.max=mx;}
-  accessors.push(acc);return accessors.length-1;}
- function matIndex(mat){
-  if(matMap[mat.uuid]!=null)return matMap[mat.uuid];
-  var m={name:mat.name||'material',
-   pbrMetallicRoughness:{baseColorFactor:[mat.color.r,mat.color.g,mat.color.b,
-     mat.opacity==null?1:mat.opacity],
-    metallicFactor:mat.metalness||0,roughnessFactor:mat.roughness==null?1:mat.roughness}};
-  if(mat.transparent&&mat.opacity<1)m.alphaMode='BLEND';
-  if(mat.side===THREE.DoubleSide||mat.side===THREE.BackSide)m.doubleSided=true;
-  if(mat.emissive&&(mat.emissive.r||mat.emissive.g||mat.emissive.b))
-   m.emissiveFactor=[mat.emissive.r,mat.emissive.g,mat.emissive.b];
-  if(mat.map&&mat.map.image){
-   var url=mat.map.image.toDataURL('image/png');
-   var bin=atob(url.split(',')[1]),bytes=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   var bv=addView(bytes);
-   images.push({bufferView:bv,mimeType:'image/png'});
-   textures.push({source:images.length-1});
-   m.pbrMetallicRoughness.baseColorTexture={index:textures.length-1};}
-  materials.push(m);matMap[mat.uuid]=materials.length-1;
-  return materials.length-1;}
- meshes.forEach(function(o){
-  var geo=o.geometry;
-  var m4=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);
-  var nm=new THREE.Matrix3().getNormalMatrix(m4);
-  var pos=geo.attributes.position,n=pos.count;
-  var P=new Float32Array(n*3),N=new Float32Array(n*3),UV=new Float32Array(n*2);
-  var v=new THREE.Vector3(),nv=new THREE.Vector3();
-  for(var i=0;i<n;i++){
-   v.fromBufferAttribute(pos,i).applyMatrix4(m4);
-   P.set([v.x,v.y,v.z],i*3);
-   if(geo.attributes.normal){nv.fromBufferAttribute(geo.attributes.normal,i)
-     .applyMatrix3(nm).normalize();N.set([nv.x,nv.y,nv.z],i*3);}
-   if(geo.attributes.uv){var vv=geo.attributes.uv.getY(i);
-     if(o.material.map)vv=1-vv;
-     UV.set([geo.attributes.uv.getX(i),vv],i*2);}}
-  var idx;
-  if(geo.index)idx=new Uint32Array(geo.index.array);
-  else{idx=new Uint32Array(n);for(var j=0;j<n;j++)idx[j]=j;}
-  var prim={attributes:{POSITION:addAccessor(P,'VEC3',5126),
-    NORMAL:addAccessor(N,'VEC3',5126),TEXCOORD_0:addAccessor(UV,'VEC2',5126)},
-   indices:addAccessor(idx,'SCALAR',5125),material:matIndex(o.material)};
-  gmeshes.push({name:o.name||'mesh',primitives:[prim]});
-  nodes.push({mesh:gmeshes.length-1,name:o.name||'mesh'});});
- var gltf={asset:{version:'2.0',generator:'AI生成校园文创3D展廊 · Three.js程序化建模导出'},
-  scene:0,scenes:[{name:group.name,nodes:nodes.map(function(_,i){return i;})}],
-  nodes:nodes,meshes:gmeshes,materials:materials,accessors:accessors,
-  bufferViews:views,buffers:[{byteLength:binLen}]};
- if(images.length){gltf.images=images;gltf.textures=textures;}
- var json=new TextEncoder().encode(JSON.stringify(gltf));
- var jp=pad4(json.length),bp=pad4(binLen);
- var total=12+8+json.length+jp+8+binLen+bp;
- var out=new Uint8Array(total),dv=new DataView(out.buffer);
- dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,total,true);
- dv.setUint32(12,json.length+jp,true);dv.setUint32(16,0x4E4F534A,true);
- out.set(json,20);for(var i=0;i<jp;i++)out[20+json.length+i]=0x20;
- var bo=20+json.length+jp;
- dv.setUint32(bo,binLen+bp,true);dv.setUint32(bo+4,0x004E4942,true);
- var off=bo+8;chunks.forEach(function(c){out.set(c,off);off+=c.byteLength;});
- return out;}
-var GLB_NAMES=['jixiangwu-maotouying.glb','xiaohui-huizhang.glb','wenchuang-makebei.glb'];
-document.getElementById('exportBtn').addEventListener('click',function(){
- var i=current<0?0:current;
- var bytes=exportGLB(exhibits[i].group);
- var blob=new Blob([bytes],{type:'model/gltf-binary'});
- var a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download=GLB_NAMES[i];a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
-
 /* ---------- 主循环 ---------- */
 function resize(){renderer.setSize(innerWidth,innerHeight);
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
@@ -5252,16 +5160,11 @@ function animate(){requestAnimationFrame(animate);
    hs.el.style.top=((-v3.y*.5+.5)*innerHeight)+'px';}});
  renderer.render(scene,camera);}
 animate();
-/* 预览/导出参数：?focus=0/1/2&card=1&scheme=0-3&auto=1&export=0/1/2 */
+/* 预览参数：?focus=0/1/2&card=1&scheme=0-3&auto=1 */
 var q=new URLSearchParams(location.search);
 if(q.has('scheme'))applyScheme(Math.min(3,Math.max(0,parseInt(q.get('scheme'))||0)));
 if(q.has('focus'))focusExhibit(parseInt(q.get('focus'))||0,q.get('card')==='1');
 if(q.get('auto')==='1')autoBtn.click();
-if(q.has('export')){var ei=parseInt(q.get('export'))||0;
- var bytes=exportGLB(exhibits[ei].group),bin='';
- for(var i=0;i<bytes.length;i+=32768)
-  bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
- window.__glbBase64=btoa(bin);window.__glbName=GLB_NAMES[ei];}
 window.__state=function(){return{current:current,auto:controls.autoRotate,
  scheme:scheme,card:card.style.display==='block',
  cam:camera.position.toArray().map(function(x){return +x.toFixed(2);}),
