@@ -4831,6 +4831,174 @@ function plant(x,z,s){
   g.add(mesh(new THREE.SphereGeometry(p[3],24,18),std(i%2?0x5cb87f:0x74c98f,.85),p[0],p[1],p[2]));});
  gallery.add(g);}
 plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
+/* ---------- 丰富场景：校园文创展廊实景 ---------- */
+(function(){
+ function decor(m){m.castShadow=false;gallery.add(m);return m;}
+ /* 木地板纹理 */
+ var woodTex=canvasTex(512,512,function(g,w,h){
+  g.fillStyle='#d9a86c';g.fillRect(0,0,w,h);
+  var rows=6,rh=h/rows;
+  for(var r=0;r<rows;r++){
+   g.fillStyle=['#e0b075','#d5a266','#e5b87e','#dcae72'][r%4];
+   g.fillRect(0,r*rh,w,rh-3);
+   g.strokeStyle='rgba(150,100,55,.35)';g.lineWidth=2;
+   for(var i=0;i<7;i++){g.beginPath();
+    var yy=r*rh+8+((i*37+r*13)%(rh-16));
+    g.moveTo(0,yy);g.bezierCurveTo(w*.3,yy+3,w*.6,yy-3,w,yy+2);g.stroke();}
+   g.fillStyle='rgba(120,78,40,.55)';g.fillRect(0,(r+1)*rh-3,w,3);
+   g.fillRect(((r*197)%w),r*rh,3,rh-3);}});
+ woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;woodTex.repeat.set(7,5);
+ floor.material=new THREE.MeshStandardMaterial({map:woodTex,roughness:.85});
+ /* 后墙与侧墙 */
+ var wallMat=std(0xfff6e8,.95),wallMat2=std(0xf3ecdc,.95);
+ decor(mesh(new THREE.PlaneGeometry(30,10),wallMat,0,5,-3.45));
+ var sideL=decor(mesh(new THREE.PlaneGeometry(18,10),wallMat2,-9.2,5,3));sideL.rotation.y=Math.PI/2;
+ var sideR=decor(mesh(new THREE.PlaneGeometry(18,10),wallMat2,9.2,5,3));sideR.rotation.y=-Math.PI/2;
+ /* 踢脚线与墙面腰线 */
+ decor(mesh(new THREE.BoxGeometry(30,.28,.06),std(0xe8c493,.8),0,.14,-3.41));
+ decor(mesh(new THREE.BoxGeometry(30,.09,.05),std(0xffb25e,.7),0,6.55,-3.41));
+ /* 窗外景色贴图：蓝天白云绿树 */
+ function skyTexture(seed){return canvasTex(512,640,function(g,w,h){
+  var gr=g.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,'#7ec8f7');gr.addColorStop(.55,'#cdeffd');gr.addColorStop(1,'#eafbe7');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.fillStyle='#fff3b0';g.beginPath();g.arc(w*.78,h*.16,44,0,7);g.fill();
+  g.fillStyle='rgba(255,244,180,.5)';g.beginPath();g.arc(w*.78,h*.16,68,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.92)';
+  [[.22,.14,1],[.55,.26,.75],[.15,.36,.6]].forEach(function(cl){
+   var cx=w*cl[0],cy=h*cl[1],s=cl[2];
+   [[0,0,52],[42,8,38],[-44,10,36],[8,-18,34]].forEach(function(p){
+    g.beginPath();g.ellipse(cx+p[0]*s,cy+p[1]*s,p[2]*s,p[2]*.55*s,0,0,7);g.fill();});});
+  /* 远处教学楼剪影 */
+  g.fillStyle='rgba(150,180,205,.75)';
+  g.fillRect(w*.08,h*.52,w*.3,h*.2);g.fillRect(w*.62,h*.47,w*.28,h*.25);
+  g.fillStyle='rgba(255,255,255,.8)';
+  for(var i=0;i<4;i++)for(var j=0;j<3;j++){
+   g.fillRect(w*.12+i*w*.065,h*.56+j*h*.05,16,20);
+   g.fillRect(w*.66+i*w*.06,h*.51+j*h*.05,15,19);}
+  /* 绿树 */
+  for(var t=0;t<9;t++){
+   var tx=w*(.04+t*.115),ty=h*(.82+((t*29+seed)%10)/90),tr=52+((t*41+seed)%34);
+   g.fillStyle='#7a5a3a';g.fillRect(tx-5,ty,10,h-ty);
+   g.fillStyle=['#4fae62','#63c176','#3f9e57'][t%3];
+   [[0,-tr*.5,tr],[tr*.55,-tr*.2,tr*.68],[-tr*.55,-tr*.18,tr*.66]].forEach(function(p){
+    g.beginPath();g.arc(tx+p[0],ty+p[1],p[2],0,7);g.fill();});}
+  g.fillStyle='#8fd694';g.fillRect(0,h*.94,w,h*.06);});}
+ /* 大拱窗（左右各一）+ 窗框格栅 + 透光光束 */
+ [-5.85,5.85].forEach(function(x,idx){
+  var frame=decor(mesh(new THREE.ShapeGeometry(archShape(2.5,3.6),32),std(0xffffff,.6),x,2.55,-3.38));
+  var glass=decor(mesh(new THREE.ShapeGeometry(archShape(2.26,3.38),32),
+   new THREE.MeshBasicMaterial({map:skyTexture(idx*17)}),x,2.62,-3.36));
+  var barMat=std(0xffffff,.5);
+  decor(mesh(new THREE.BoxGeometry(.07,3.1,.04),barMat,x,4.05,-3.33));
+  [-.56,.56].forEach(function(dx){
+   decor(mesh(new THREE.BoxGeometry(.05,2.7,.04),barMat,x+dx,3.95,-3.33));});
+  [3.45,4.45].forEach(function(y){
+   decor(mesh(new THREE.BoxGeometry(2.2,.06,.04),barMat,x,y,-3.33));});
+  decor(mesh(new THREE.BoxGeometry(2.7,.12,.22),std(0xe8c493,.7),x,2.52,-3.3));
+  /* 阳光光束（半透明斜面） */
+  var beam=decor(mesh(new THREE.PlaneGeometry(2.1,5.2),
+   new THREE.MeshBasicMaterial({color:0xfff2c4,transparent:true,opacity:.13,
+    side:THREE.DoubleSide,depthWrite:false}),x*.88,2.6,-1.15));
+  beam.rotation.x=1.02;beam.rotation.z=(idx?-1:1)*.1;});
+ /* 墙面海报/展板 */
+ function posterTex(title,sub,bg,accent,drawIcon){
+  return canvasTex(420,560,function(g,w,h){
+   g.fillStyle=bg;g.fillRect(0,0,w,h);
+   g.strokeStyle=accent;g.lineWidth=10;g.strokeRect(18,18,w-36,h-36);
+   drawIcon(g,w,h,accent);
+   g.fillStyle='#33475e';g.textAlign='center';
+   g.font='700 58px '+FONT;g.fillText(title,w/2,h-128);
+   g.font='500 30px '+FONT;g.fillStyle='#7a8a9c';g.fillText(sub,w/2,h-72);});}
+ var posters=[
+  {x:-7.85,t:posterTex('文创市集','CAMPUS MARKET','#fff3e2','#ff8a5c',function(g,w,h,a){
+    g.fillStyle=a;g.beginPath();g.moveTo(w/2,86);g.lineTo(w/2+105,205);g.lineTo(w/2-105,205);g.closePath();g.fill();
+    g.fillStyle='#ffd9a8';g.fillRect(w/2-78,205,156,118);
+    g.fillStyle='#5aa9e6';g.fillRect(w/2-34,252,68,71);})},
+  {x:7.85,t:posterTex('樱花季','SAKURA SEASON','#ffeef3','#ff9fb2',function(g,w,h,a){
+    g.strokeStyle='#8a6a4a';g.lineWidth=13;g.beginPath();
+    g.moveTo(w/2-95,330);g.quadraticCurveTo(w/2-20,210,w/2+85,105);g.stroke();
+    g.fillStyle=a;
+    [[-58,262],[8,205],[62,140],[105,105],[-15,285],[42,240]].forEach(function(p){
+     for(var i=0;i<5;i++){var an=i/5*Math.PI*2;
+      g.beginPath();g.ellipse(w/2+p[0]+Math.cos(an)*24,p[1]+Math.sin(an)*24,24,15,an,0,7);g.fill();}});})}];
+ posters.forEach(function(p){
+  decor(mesh(new THREE.BoxGeometry(1.62,2.16,.06),std(0x9a6b45,.7),p.x,3.75,-3.4));
+  decor(mesh(new THREE.PlaneGeometry(1.48,2.02),
+   new THREE.MeshStandardMaterial({map:p.t,roughness:.85}),p.x,3.75,-3.36));});
+ /* 书架（窗下左右）+ 彩色书本 */
+ var bookCols=[0xff8a5c,0x5aa9e6,0xffc94d,0x6fd3a7,0xff9fb2,0x9b8cf2,0x4fc3c7];
+ [-5.85,5.85].forEach(function(x,side){
+  var shelf=new THREE.Group();shelf.position.set(x,0,-3.02);gallery.add(shelf);
+  var wood=std(0xb9834f,.75),woodD=std(0x9a6b45,.8);
+  [[-.92,1.18],[.92,1.18]].forEach(function(p){
+   shelf.add(mesh(new THREE.BoxGeometry(.09,2.36,.42),wood,p[0],p[1],0));});
+  [2.38,.06].forEach(function(y){
+   shelf.add(mesh(new THREE.BoxGeometry(1.94,.09,.44),wood,0,y,0));});
+  shelf.add(mesh(new THREE.BoxGeometry(1.8,2.3,.05),woodD,0,1.2,-.19));
+  [.72,1.38,2.02].forEach(function(y,row){
+   shelf.add(mesh(new THREE.BoxGeometry(1.8,.07,.4),wood,0,y-.34,0));
+   var bx=-.8;
+   while(bx<.72){
+    var bw=.07+((bx*97+row*31+side*7)%10)/130,bh=.42+((bx*57+row*13)%10)/55;
+    var bk=mesh(new THREE.BoxGeometry(bw,bh,.27),
+     std(bookCols[Math.abs(Math.round(bx*23)+row*3+side)%7],.8),bx+bw/2,y-.3+bh/2,.02);
+    bk.castShadow=false;shelf.add(bk);bx+=bw+.018;}});
+  /* 架顶小盆栽与摆件 */
+  shelf.add(mesh(new THREE.CylinderGeometry(.13,.1,.2,18),std(0xe8835a,.8),-.55,2.53,0));
+  shelf.add(mesh(new THREE.SphereGeometry(.2,20,14),std(0x63c176,.85),-.55,2.78,0));
+  shelf.add(mesh(new THREE.BoxGeometry(.34,.24,.24),std(0x5aa9e6,.7),.5,2.55,0));});
+ /* 拱门走廊纵深：左右侧一排拱形门洞框 */
+ [-1,1].forEach(function(dir){
+  for(var i=0;i<3;i++){
+   var z=-1.6+i*2.9,s=1-i*.07;
+   var ring=decor(mesh(new THREE.TorusGeometry(1.55*s,.09,12,40,Math.PI),
+    std(i%2?0xffd3a1:0xbfe0ff,.8),dir*8.55,2.5,z));
+   ring.rotation.y=Math.PI/2;
+   [-1.55,1.55].forEach(function(dz){
+    decor(mesh(new THREE.CylinderGeometry(.1,.12,2.5,14),std(0xffffff,.7),
+     dir*8.55,1.25,z+dz*s));});}});
+ /* 天花横梁 + 吊灯（展品上方三盏） */
+ [-2.6,.6,3.8].forEach(function(z){
+  decor(mesh(new THREE.BoxGeometry(18.4,.24,.34),std(0xe8c493,.8),0,6.9,z));});
+ [-3.25,0,3.25].forEach(function(x){
+  decor(mesh(new THREE.CylinderGeometry(.022,.022,1.15,8),std(0x8a8f98,.5,.4),x,6.32,.7));
+  var shade=decor(mesh(new THREE.CylinderGeometry(.14,.42,.42,28,1,true),
+   new THREE.MeshStandardMaterial({color:0xffb25e,roughness:.45,metalness:.25,side:THREE.DoubleSide}),x,5.72,.7));
+  var bulb=decor(mesh(new THREE.SphereGeometry(.13,20,14),
+   new THREE.MeshBasicMaterial({color:0xfff0bd}),x,5.55,.7));
+  var glow=decor(mesh(new THREE.SphereGeometry(.3,20,14),
+   new THREE.MeshBasicMaterial({color:0xffedb5,transparent:true,opacity:.22,depthWrite:false}),x,5.55,.7));});
+ /* 长椅（前景左右） */
+ [-4.1,4.1].forEach(function(x,idx){
+  var bench=new THREE.Group();bench.position.set(x,0,4.35);
+  bench.rotation.y=(idx?-1:1)*.32;gallery.add(bench);
+  var bw2=std(0xc98d54,.75);
+  [-.17,0,.17].forEach(function(dz){
+   bench.add(mesh(new THREE.BoxGeometry(2.1,.07,.14),bw2,0,.52,dz));});
+  [-.85,.85].forEach(function(dx){
+   bench.add(mesh(new THREE.BoxGeometry(.09,.52,.5),std(0x6b7a8c,.5,.4),dx,.26,0));});
+  [-.17,0].forEach(function(dy){
+   var back=mesh(new THREE.BoxGeometry(2.1,.13,.06),bw2,0,.86+dy*1.6,-.3);
+   back.rotation.x=-.16;bench.add(back);});
+  [-.92,.92].forEach(function(dx){
+   var post=mesh(new THREE.BoxGeometry(.08,.85,.08),std(0x6b7a8c,.5,.4),dx,.68,-.3);
+   post.rotation.x=-.16;bench.add(post);});
+  /* 椅上小书与抱枕 */
+  var bk2=mesh(new THREE.BoxGeometry(.42,.07,.3),std(0x5aa9e6,.8),-.45,.6,.02);
+  bk2.rotation.y=.4;bench.add(bk2);
+  var pillow=mesh(new THREE.RoundedBoxGeometry(.46,.4,.15,3,.06),std(idx?0xffc9d6:0xbfe3ff,.9),.62,.76,-.14);
+  pillow.rotation.x=-.2;bench.add(pillow);});
+ /* 额外绿植与落地灯 */
+ plant(-7.6,2.6,1.15);plant(7.6,2.6,1.15);plant(-6.9,5.2,.9);plant(6.9,5.2,.9);
+ /* 展品后地面光晕垫（暖光池） */
+ [-3.25,0,3.25].forEach(function(x){
+  var pool=decor(mesh(new THREE.CircleGeometry(1.35,40),
+   new THREE.MeshBasicMaterial({color:0xffe9b8,transparent:true,opacity:.28,depthWrite:false}),
+   x,.245,.7));
+  pool.rotation.x=-Math.PI/2;});
+})();
+
 
 /* ---------- 展品一：吉祥物猫头鹰 ---------- */
 var owlMats={body:std(0x5aa9e6,.6),wing:std(0x3f8fd2,.6)};
@@ -5191,4 +5359,4 @@ window.__state=function(){return{current:current,auto:controls.autoRotate,
 window.__ready=true;
 })();
 </script>
-<div id="preview-watermark" aria-hidden="true"><div class="wm-grid"><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span></div></div><style>#preview-watermark{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}#preview-watermark .wm-grid{position:absolute;inset:-40%;display:grid;grid-template-columns:repeat(5,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg)}#preview-watermark span{color:rgba(140,140,140,0.16);font-size:30px;font-weight:700;letter-spacing:4px;white-space:nowrap;user-select:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}</style></body></html>
+<style>#preview-watermark{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}#preview-watermark .wm-grid{position:absolute;inset:-40%;display:grid;grid-template-columns:repeat(5,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg)}#preview-watermark span{color:rgba(140,140,140,0.16);font-size:30px;font-weight:700;letter-spacing:4px;white-space:nowrap;user-select:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}</style><div id="preview-watermark" aria-hidden="true"><div class="wm-grid"><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span></div></div><style>#preview-watermark{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}#preview-watermark .wm-grid{position:absolute;inset:-40%;display:grid;grid-template-columns:repeat(5,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg)}#preview-watermark span{color:rgba(140,140,140,0.16);font-size:30px;font-weight:700;letter-spacing:4px;white-space:nowrap;user-select:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}</style></body></html>
