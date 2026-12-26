@@ -4744,15 +4744,15 @@ view.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0xfdf3e0);
-scene.fog=new THREE.Fog(0xfdf3e0,18,34);
+scene.fog=new THREE.Fog(0xfdf3e0,28,52);
 var camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);
 var HOME_POS=new THREE.Vector3(0,3.5,11.2),HOME_TGT=new THREE.Vector3(0,1.75,0);
-if(innerWidth/innerHeight<1)HOME_POS.set(0,4.6,18.5);
+if(innerWidth/innerHeight<1)HOME_POS.set(0,5.4,27);
 camera.position.copy(HOME_POS);
 var controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.target.copy(HOME_TGT);
 controls.enableDamping=true;controls.dampingFactor=.08;
-controls.minDistance=2.6;controls.maxDistance=20;
+controls.minDistance=2.6;controls.maxDistance=36;
 controls.maxPolarAngle=Math.PI*.54;controls.minPolarAngle=.15;
 controls.autoRotateSpeed=3.0;
 
@@ -5359,4 +5359,4 @@ window.__state=function(){return{current:current,auto:controls.autoRotate,
 window.__ready=true;
 })();
 </script>
-<style>#preview-watermark{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}#preview-watermark .wm-grid{position:absolute;inset:-40%;display:grid;grid-template-columns:repeat(5,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg)}#preview-watermark span{color:rgba(140,140,140,0.16);font-size:30px;font-weight:700;letter-spacing:4px;white-space:nowrap;user-select:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}</style><div id="preview-watermark" aria-hidden="true"><div class="wm-grid"><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span></div></div><style>#preview-watermark{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}#preview-watermark .wm-grid{position:absolute;inset:-40%;display:grid;grid-template-columns:repeat(5,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg)}#preview-watermark span{color:rgba(140,140,140,0.16);font-size:30px;font-weight:700;letter-spacing:4px;white-space:nowrap;user-select:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}</style></body></html>
+<div id="preview-watermark" aria-hidden="true"><div class="wm-grid"><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span><span>测试预制构件</span></div></div><style>#preview-watermark{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}#preview-watermark .wm-grid{position:absolute;inset:-40%;display:grid;grid-template-columns:repeat(5,1fr);align-content:space-around;justify-items:center;transform:rotate(-24deg)}#preview-watermark span{color:rgba(140,140,140,0.16);font-size:30px;font-weight:700;letter-spacing:4px;white-space:nowrap;user-select:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}</style></body></html>

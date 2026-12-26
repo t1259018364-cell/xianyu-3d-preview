@@ -4732,12 +4732,12 @@ renderer.shadowMap.autoUpdate=false;renderer.outputColorSpace=THREE.SRGBColorSpa
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 view.appendChild(renderer.domElement);
 var scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0e13);
-scene.fog=new THREE.Fog(0x0b0e13,14,30);
+scene.fog=new THREE.Fog(0x0b0e13,20,42);
 var camera=new THREE.PerspectiveCamera(46,1,0.1,100);
-camera.position.set(0,3.1,9.2);
+var HOME_POS=new THREE.Vector3(0,3.1,9.2);if(innerWidth/innerHeight<1)HOME_POS.set(0,4.4,17.5);camera.position.copy(HOME_POS);
 var controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.target.set(0,1.35,0);controls.enableDamping=true;controls.dampingFactor=0.08;
-controls.minDistance=2.2;controls.maxDistance=15;controls.maxPolarAngle=1.52;
+controls.minDistance=2.2;controls.maxDistance=26;controls.maxPolarAngle=1.52;
 controls.autoRotateSpeed=1.6;
 
 scene.add(new THREE.AmbientLight(0xaabbdd,0.95));
@@ -4970,7 +4970,7 @@ function focusExhibit(i,openCard){current=i;var d=DATA[i];
 function resetView(){current=-1;card.style.display='none';
  document.querySelectorAll('#bar button').forEach(function(b){b.classList.remove('on');});
  tween={t:0,fromP:camera.position.clone(),fromT:controls.target.clone(),
-  toP:new THREE.Vector3(0,3.1,9.2),toT:new THREE.Vector3(0,1.35,0)};}
+  toP:HOME_POS.clone(),toT:new THREE.Vector3(0,1.35,0)};}
 DATA.forEach(function(d,i){var b=document.createElement('button');b.textContent=d.name;
  b.addEventListener('click',function(){focusExhibit(i,true);});
  document.getElementById('bar').appendChild(b);});
