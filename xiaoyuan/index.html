@@ -4739,7 +4739,7 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.38;
+renderer.toneMappingExposure=1.56;
 view.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
@@ -4756,8 +4756,8 @@ controls.minDistance=2.6;controls.maxDistance=36;
 controls.maxPolarAngle=Math.PI*.54;controls.minPolarAngle=.15;
 controls.autoRotateSpeed=3.0;
 
-scene.add(new THREE.HemisphereLight(0xfffaf0,0xcfe6ff,1.3));
-var sun=new THREE.DirectionalLight(0xffffff,2.75);
+scene.add(new THREE.HemisphereLight(0xfffaf0,0xcfe6ff,1.55));
+var sun=new THREE.DirectionalLight(0xffffff,3.0);
 sun.position.set(5.5,9,6.5);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
 sun.shadow.camera.left=-8;sun.shadow.camera.right=8;
@@ -4765,7 +4765,7 @@ sun.shadow.camera.top=8;sun.shadow.camera.bottom=-4;
 sun.shadow.camera.near=1;sun.shadow.camera.far=26;
 sun.shadow.bias=-.0004;sun.shadow.radius=4;
 scene.add(sun);
-var fill=new THREE.DirectionalLight(0xe6f2ff,1.05);fill.position.set(-6,4,7);scene.add(fill);
+var fill=new THREE.DirectionalLight(0xe6f2ff,1.3);fill.position.set(-6,4,7);scene.add(fill);
 
 function std(color,rough,metal){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?.55:rough,metalness:metal||0});}
 function mesh(geo,mat,x,y,z,name){var m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);
