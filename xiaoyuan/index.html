@@ -4739,12 +4739,12 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.56;
+renderer.toneMappingExposure=1.35;
 view.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
-scene.background=new THREE.Color(0xfff9ec);
-scene.fog=new THREE.Fog(0xfff9ec,30,56);
+scene.background=new THREE.Color(0xf2dfc2);
+scene.fog=new THREE.Fog(0xf2dfc2,30,56);
 var camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);
 var HOME_POS=new THREE.Vector3(4.7,3.7,10.4),HOME_TGT=new THREE.Vector3(0,2.0,-.2);
 if(innerWidth/innerHeight<1)HOME_POS.set(4.3,4.0,15.2);
@@ -4785,7 +4785,7 @@ var rug=mesh(new THREE.CircleGeometry(5.6,64),std(0xdcefff,.95),0,.012,.6);
 rug.rotation.x=-Math.PI/2;rug.scale.set(1.25,.62,1);rug.castShadow=false;gallery.add(rug);
 var rug2=mesh(new THREE.CircleGeometry(5.25,64),std(0xfff8ec,.95),0,.02,.6);
 rug2.rotation.x=-Math.PI/2;rug2.scale.set(1.25,.62,1);rug2.castShadow=false;gallery.add(rug2);
-var stage=mesh(new THREE.RoundedBoxGeometry(10.6,.24,3.6,4,.09),std(0xffffff,.8),0,.12,0);
+var stage=mesh(new THREE.RoundedBoxGeometry(10.6,.24,3.6,4,.09),std(0xeeddc0,.8),0,.12,0);
 gallery.add(stage);
 var stageTrim=mesh(new THREE.RoundedBoxGeometry(10.7,.07,3.7,2,.03),std(0xffb25e,.6),0,.035,0);
 gallery.add(stageTrim);
@@ -4796,7 +4796,7 @@ var archCols=[0xbfe0ff,0xffd3a1,0xbde8cd];
 [-3.25,0,3.25].forEach(function(x,i){
  var a=mesh(new THREE.ShapeGeometry(archShape(2.92,5.35),32),std(archCols[i],.95),x,.24,-2.15);
  a.castShadow=false;gallery.add(a);
- var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0xfffaf0,.95),x,.24,-2.13);
+ var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0xe2cda9,.95),x,.24,-2.13);
  b.castShadow=false;gallery.add(b);});
 
 var bannerTex=canvasTex(1024,190,function(g,w,h){
@@ -4850,7 +4850,7 @@ plant(-4.95,2.3,1.1);plant(4.95,2.3,1.1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
  woodTex.wrapS=woodTex.wrapT=THREE.RepeatWrapping;woodTex.repeat.set(7,5);
  floor.material=new THREE.MeshStandardMaterial({map:woodTex,roughness:.85});
  /* 后墙与侧墙 */
- var wallMat=std(0xfff6e8,.95),wallMat2=std(0xf3ecdc,.95);
+ var wallMat=std(0xe9d6b8,.95),wallMat2=std(0xdfc9a6,.95);
  decor(mesh(new THREE.PlaneGeometry(30,10),wallMat,0,5,-3.45));
  var sideL=decor(mesh(new THREE.PlaneGeometry(18,10),wallMat2,-9.2,5,3));sideL.rotation.y=Math.PI/2;
  var sideR=decor(mesh(new THREE.PlaneGeometry(18,10),wallMat2,9.2,5,3));sideR.rotation.y=-Math.PI/2;
