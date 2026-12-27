@@ -4792,11 +4792,11 @@ gallery.add(stageTrim);
 
 function archShape(w,h){var s=new THREE.Shape(),r=w/2;
  s.moveTo(-r,0);s.lineTo(-r,h-r);s.absarc(0,h-r,r,Math.PI,0,true);s.lineTo(r,0);s.closePath();return s;}
-var archCols=[0xbfe0ff,0xffd3a1,0xbde8cd];
+var archCols=[0x2f6f8f,0x256d68,0x5b5f97];
 [-3.25,0,3.25].forEach(function(x,i){
  var a=mesh(new THREE.ShapeGeometry(archShape(2.92,5.35),32),std(archCols[i],.95),x,.24,-2.15);
  a.castShadow=false;gallery.add(a);
- var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0xa9c2d4,.95),x,.24,-2.13);
+ var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0x1e3a4a,.95),x,.24,-2.13);
  b.castShadow=false;gallery.add(b);});
 
 var bannerTex=canvasTex(1024,190,function(g,w,h){
