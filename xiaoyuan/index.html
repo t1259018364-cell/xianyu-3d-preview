@@ -5144,8 +5144,8 @@ function buildMug(){
   c.fillStyle='#ffffff';c.fillRect(0,0,w,h);
   c.fillStyle='#ffb25e';c.fillRect(0,26,w,20);c.fillRect(0,h-46,w,20);
   c.fillStyle='#5aa9e6';c.fillRect(0,58,w,10);c.fillRect(0,h-68,w,10);
-  [82,594].forEach(function(cx){
-   /* 猫头鹰小图案 */
+  [82,594].forEach(function(baseCx){[-1024,0,1024].forEach(function(off){var cx=baseCx+off;
+   /* 猫头鹰小图案（接缝两侧补画，避免“校”字木旁被裁） */
    c.fillStyle='#5aa9e6';c.beginPath();c.ellipse(cx,215,86,96,0,0,7);c.fill();
    c.fillStyle='#3f8fd2';
    c.beginPath();c.moveTo(cx-72,150);c.lineTo(cx-40,92);c.lineTo(cx-8,140);c.closePath();c.fill();
@@ -5163,7 +5163,7 @@ function buildMug(){
    c.fillStyle='#2f4a73';c.textAlign='center';
    c.font='700 54px '+FONT;c.fillText('校园文创',cx,392);
    c.font='500 27px '+FONT;c.fillStyle='#7aa7cf';
-   c.fillText('CAMPUS LIFE',cx,432);});
+   c.fillText('CAMPUS LIFE',cx,432);});});
   /* 小圆点装饰 */
   c.fillStyle='#ffd9a8';
   for(var i=0;i<16;i++){c.beginPath();c.arc(32+i*64,100,7,0,7);c.fill();}});
