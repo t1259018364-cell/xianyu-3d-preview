@@ -4739,15 +4739,15 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
+renderer.toneMappingExposure=1.18;
 view.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0xfdf3e0);
 scene.fog=new THREE.Fog(0xfdf3e0,28,52);
 var camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);
-var HOME_POS=new THREE.Vector3(0,3.5,11.2),HOME_TGT=new THREE.Vector3(0,1.75,0);
-if(innerWidth/innerHeight<1)HOME_POS.set(0,5.4,27);
+var HOME_POS=new THREE.Vector3(4.7,3.7,10.4),HOME_TGT=new THREE.Vector3(0,2.0,-.2);
+if(innerWidth/innerHeight<1)HOME_POS.set(4.3,4.0,15.2);
 camera.position.copy(HOME_POS);
 var controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.target.copy(HOME_TGT);
@@ -4794,9 +4794,9 @@ function archShape(w,h){var s=new THREE.Shape(),r=w/2;
  s.moveTo(-r,0);s.lineTo(-r,h-r);s.absarc(0,h-r,r,Math.PI,0,true);s.lineTo(r,0);s.closePath();return s;}
 var archCols=[0xbfe0ff,0xffd3a1,0xbde8cd];
 [-3.25,0,3.25].forEach(function(x,i){
- var a=mesh(new THREE.ShapeGeometry(archShape(2.7,4.9),32),std(archCols[i],.95),x,.24,-2.15);
+ var a=mesh(new THREE.ShapeGeometry(archShape(2.92,5.35),32),std(archCols[i],.95),x,.24,-2.15);
  a.castShadow=false;gallery.add(a);
- var b=mesh(new THREE.ShapeGeometry(archShape(2.38,4.62),32),std(0xfffaf0,.95),x,.24,-2.13);
+ var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0xfffaf0,.95),x,.24,-2.13);
  b.castShadow=false;gallery.add(b);});
 
 var bannerTex=canvasTex(1024,190,function(g,w,h){
@@ -4806,8 +4806,8 @@ var bannerTex=canvasTex(1024,190,function(g,w,h){
  g.fillText('校园文创展廊',w/2,h/2-14);
  g.font='500 34px '+FONT;g.fillStyle='#cfe7ff';
  g.fillText('CAMPUS  CREATIVE  GALLERY',w/2,h/2+58);});
-var banner=mesh(new THREE.PlaneGeometry(4.9,.91),
- new THREE.MeshStandardMaterial({map:bannerTex,transparent:true,roughness:.7}),0,5.35,-1.5);
+var banner=mesh(new THREE.PlaneGeometry(5.4,1.0),
+ new THREE.MeshStandardMaterial({map:bannerTex,transparent:true,roughness:.7}),0,5.92,-1.5);
 banner.castShadow=false;gallery.add(banner);
 
 /* 彩旗串 */
@@ -4830,7 +4830,7 @@ function plant(x,z,s){
  [[0,1.5,0,.52],[.36,1.28,.1,.38],[-.36,1.3,-.06,.4],[.08,1.82,-.1,.4],[-.12,1.24,.3,.34]].forEach(function(p,i){
   g.add(mesh(new THREE.SphereGeometry(p[3],24,18),std(i%2?0x5cb87f:0x74c98f,.85),p[0],p[1],p[2]));});
  gallery.add(g);}
-plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
+plant(-4.95,2.3,1.1);plant(4.95,2.3,1.1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
 /* ---------- 丰富场景：校园文创展廊实景 ---------- */
 (function(){
  function decor(m){m.castShadow=false;gallery.add(m);return m;}
@@ -4885,10 +4885,10 @@ plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
     g.beginPath();g.arc(tx+p[0],ty+p[1],p[2],0,7);g.fill();});}
   g.fillStyle='#8fd694';g.fillRect(0,h*.94,w,h*.06);});}
  /* 大拱窗（左右各一）+ 窗框格栅 + 透光光束 */
- [-5.85,5.85].forEach(function(x,idx){
-  var frame=decor(mesh(new THREE.ShapeGeometry(archShape(2.5,3.6),32),std(0xffffff,.6),x,2.55,-3.38));
-  var glass=decor(mesh(new THREE.ShapeGeometry(archShape(2.26,3.38),32),
-   new THREE.MeshBasicMaterial({map:skyTexture(idx*17)}),x,2.62,-3.36));
+ [-4.55,4.55].forEach(function(x,idx){
+  var frame=decor(mesh(new THREE.ShapeGeometry(archShape(2.75,4.15),32),std(0xffffff,.6),x,2.15,-3.38));
+  var glass=decor(mesh(new THREE.ShapeGeometry(archShape(2.5,3.92),32),
+   new THREE.MeshBasicMaterial({map:skyTexture(idx*17)}),x,2.22,-3.36));
   var barMat=std(0xffffff,.5);
   decor(mesh(new THREE.BoxGeometry(.07,3.1,.04),barMat,x,4.05,-3.33));
   [-.56,.56].forEach(function(dx){
@@ -4928,7 +4928,7 @@ plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
    new THREE.MeshStandardMaterial({map:p.t,roughness:.85}),p.x,3.75,-3.36));});
  /* 书架（窗下左右）+ 彩色书本 */
  var bookCols=[0xff8a5c,0x5aa9e6,0xffc94d,0x6fd3a7,0xff9fb2,0x9b8cf2,0x4fc3c7];
- [-5.85,5.85].forEach(function(x,side){
+ [-4.55,4.55].forEach(function(x,side){
   var shelf=new THREE.Group();shelf.position.set(x,0,-3.02);gallery.add(shelf);
   var wood=std(0xb9834f,.75),woodD=std(0x9a6b45,.8);
   [[-.92,1.18],[.92,1.18]].forEach(function(p){
@@ -4970,8 +4970,8 @@ plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
   var glow=decor(mesh(new THREE.SphereGeometry(.3,20,14),
    new THREE.MeshBasicMaterial({color:0xffedb5,transparent:true,opacity:.22,depthWrite:false}),x,5.55,.7));});
  /* 长椅（前景左右） */
- [-4.1,4.1].forEach(function(x,idx){
-  var bench=new THREE.Group();bench.position.set(x,0,4.35);
+ [-3.35,3.35].forEach(function(x,idx){
+  var bench=new THREE.Group();bench.position.set(x,0,5.0);bench.scale.setScalar(1.18);
   bench.rotation.y=(idx?-1:1)*.32;gallery.add(bench);
   var bw2=std(0xc98d54,.75);
   [-.17,0,.17].forEach(function(dz){
@@ -4990,7 +4990,7 @@ plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
   var pillow=mesh(new THREE.RoundedBoxGeometry(.46,.4,.15,3,.06),std(idx?0xffc9d6:0xbfe3ff,.9),.62,.76,-.14);
   pillow.rotation.x=-.2;bench.add(pillow);});
  /* 额外绿植与落地灯 */
- plant(-7.6,2.6,1.15);plant(7.6,2.6,1.15);plant(-6.9,5.2,.9);plant(6.9,5.2,.9);
+ plant(-6.3,3.6,1.2);plant(6.3,3.6,1.2);plant(-5.9,6.0,1);plant(5.9,6.0,1);
  /* 展品后地面光晕垫（暖光池） */
  [-3.25,0,3.25].forEach(function(x){
   var pool=decor(mesh(new THREE.CircleGeometry(1.35,40),
@@ -4999,6 +4999,124 @@ plant(-5.6,.9,1);plant(5.6,.9,1);plant(-5.9,-1.4,.8);plant(5.9,-1.4,.8);
   pool.rotation.x=-Math.PI/2;});
 })();
 
+
+
+/* ===== 场景整改：前景层次，让首屏一眼是校园展廊 ===== */
+(function(){
+ function decor(m){m.castShadow=false;gallery.add(m);return m;}
+ // 中央彩色走道毯：从展台延伸到镜头前
+ var aisleTex=canvasTex(512,512,function(g,w,h){
+  g.fillStyle='#ffe3ec';g.fillRect(0,0,w,h);
+  var cols=['#ff8a5c','#5aa9e6','#ffc94d','#6fd3a7','#ff9fb2'];
+  for(var i=0;i<5;i++){g.fillStyle=cols[i];g.fillRect(i*w/5,0,w/5,h);}
+  g.fillStyle='rgba(255,255,255,.55)';
+  for(var y=32;y<h;y+=86)for(var x=32;x<w;x+=86){g.beginPath();g.arc(x,y,13,0,7);g.fill();}
+ });
+ aisleTex.wrapS=aisleTex.wrapT=THREE.RepeatWrapping;aisleTex.repeat.set(1,3);
+ var aisle=decor(mesh(new THREE.PlaneGeometry(4.6,7.6),
+  new THREE.MeshStandardMaterial({map:aisleTex,roughness:.95}),0,.028,4.6));
+ aisle.rotation.x=-Math.PI/2;
+ // 前景左右立柱 + 拱形门框（框景）
+ [-1,1].forEach(function(s){
+  decor(mesh(new THREE.CylinderGeometry(.3,.36,6.4,22),std(0xffffff,.7),s*5.4,3.2,5.2));
+  decor(mesh(new THREE.BoxGeometry(.92,.34,.92),std(0xffb25e,.6),s*5.4,6.35,5.2));
+  decor(mesh(new THREE.BoxGeometry(.92,.4,.92),std(0xe8c493,.75),s*5.4,.2,5.2));
+ });
+ var fgArch=decor(mesh(new THREE.TorusGeometry(5.4,.13,12,64,Math.PI),std(0xffd3a1,.7),0,6.35,5.2));
+ // 横幅两侧海报（收进首屏）
+ [['文创市集','CAMPUS MARKET','#fff3e2','#ff8a5c'],['樱花季','SAKURA SEASON','#ffeef3','#ff9fb2']].forEach(function(p,i){
+  var tex=canvasTex(420,560,function(g,w,h){
+   g.fillStyle=p[2];g.fillRect(0,0,w,h);
+   g.strokeStyle=p[3];g.lineWidth=12;g.strokeRect(18,18,w-36,h-36);
+   g.fillStyle=p[3];
+   if(i===0){g.beginPath();g.moveTo(w/2,80);g.lineTo(w/2+110,215);g.lineTo(w/2-110,215);g.closePath();g.fill();
+    g.fillStyle='#ffd9a8';g.fillRect(w/2-82,215,164,125);
+    g.fillStyle='#5aa9e6';g.fillRect(w/2-36,258,72,82);}
+   else{g.strokeStyle='#8a6a4a';g.lineWidth=13;g.beginPath();
+    g.moveTo(w/2-95,340);g.quadraticCurveTo(w/2-20,210,w/2+85,105);g.stroke();
+    g.fillStyle=p[3];
+    [[-58,262],[8,205],[62,140],[105,105],[-15,285],[42,240]].forEach(function(q){
+     for(var k=0;k<5;k++){var an=k/5*Math.PI*2;
+      g.beginPath();g.ellipse(w/2+q[0]+Math.cos(an)*24,q[1]+Math.sin(an)*24,24,15,an,0,7);g.fill();}});}
+   g.fillStyle='#33475e';g.textAlign='center';
+   g.font='700 60px '+FONT;g.fillText(p[0],w/2,h-122);
+   g.font='500 30px '+FONT;g.fillStyle='#7a8a9c';g.fillText(p[1],w/2,h-66);});
+  var x=i===0?-4.05:4.05;
+  decor(mesh(new THREE.BoxGeometry(1.34,1.78,.06),std(0x9a6b45,.7),x,5.35,-3.38));
+  decor(mesh(new THREE.PlaneGeometry(1.22,1.66),
+   new THREE.MeshStandardMaterial({map:tex,roughness:.85}),x,5.35,-3.34));
+ });
+ // 前景彩旗串横贯上方
+ var cols=[0xff8a5c,0x5aa9e6,0xffc94d,0x6fd3a7,0xff9fb2];
+ for(var i=0;i<13;i++){var t=(i+.5)/13;
+  var x=-5.4+10.8*t,y=6.85-Math.sin(t*Math.PI)*.45;
+  var s=new THREE.Shape();s.moveTo(-.24,0);s.lineTo(.24,0);s.lineTo(0,-.46);s.closePath();
+  var f=decor(mesh(new THREE.ShapeGeometry(s),
+   new THREE.MeshStandardMaterial({color:cols[i%5],roughness:.8,side:THREE.DoubleSide}),x,y,4.9));
+ }
+ // 前排吊灯
+ [-3.6,3.6].forEach(function(x){
+  decor(mesh(new THREE.CylinderGeometry(.022,.022,1.0,8),std(0x8a8f98,.5,.4),x,6.75,4.4));
+  decor(mesh(new THREE.CylinderGeometry(.15,.46,.46,28,1,true),
+   new THREE.MeshStandardMaterial({color:0xffb25e,roughness:.45,metalness:.25,side:THREE.DoubleSide}),x,6.12,4.4));
+  decor(mesh(new THREE.SphereGeometry(.14,20,14),
+   new THREE.MeshBasicMaterial({color:0xfff0bd}),x,5.94,4.4));
+ });
+})();
+
+
+/* 场景整改2：可见大窗 + 前景书架 */
+(function(){
+ function decor(m){m.castShadow=false;gallery.add(m);return m;}
+ function skyTex(){return canvasTex(384,640,function(g,w,h){
+  var gr=g.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,'#6ec1f5');gr.addColorStop(.6,'#cdeffd');gr.addColorStop(1,'#dff5d8');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.fillStyle='#fff3b0';g.beginPath();g.arc(w*.76,h*.15,38,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.95)';
+  [[.25,.16],[.6,.3]].forEach(function(c){
+   [[0,0,46],[38,8,32],[-38,10,30]].forEach(function(q){
+    g.beginPath();g.ellipse(w*c[0]+q[0],h*c[1]+q[1],q[2],q[2]*.55,0,0,7);g.fill();});});
+  g.fillStyle='rgba(150,180,205,.8)';
+  g.fillRect(w*.1,h*.5,w*.32,h*.22);g.fillRect(w*.6,h*.45,w*.3,h*.27);
+  g.fillStyle='rgba(255,255,255,.85)';
+  for(var i=0;i<3;i++)for(var j=0;j<3;j++){g.fillRect(w*.15+i*w*.09,h*.55+j*h*.055,15,19);
+   g.fillRect(w*.65+i*w*.085,h*.5+j*h*.055,14,18);}
+  for(var t=0;t<6;t++){var tx=w*(.06+t*.18),ty=h*.86,tr=44+((t*37)%26);
+   g.fillStyle='#7a5a3a';g.fillRect(tx-5,ty,10,h-ty);
+   g.fillStyle=['#4fae62','#63c176','#3f9e57'][t%3];
+   [[0,-tr*.5,tr],[tr*.55,-tr*.2,tr*.68],[-tr*.55,-tr*.18,tr*.66]].forEach(function(q){
+    g.beginPath();g.arc(tx+q[0],ty+q[1],q[2],0,7);g.fill();});}
+  g.fillStyle='#8fd694';g.fillRect(0,h*.95,w,h*.05);});}
+ [-1,1].forEach(function(dir){
+  var x=dir*4.42;
+  decor(mesh(new THREE.ShapeGeometry(archShape(1.72,3.7),32),std(0xffffff,.55),x,1.85,-2.02));
+  decor(mesh(new THREE.ShapeGeometry(archShape(1.5,3.48),32),
+   new THREE.MeshBasicMaterial({map:skyTex()}),x,1.95,-1.99));
+  decor(mesh(new THREE.BoxGeometry(.06,3.0,.04),std(0xffffff,.5),x,3.55,-1.96));
+  [2.9,3.9].forEach(function(y){
+   decor(mesh(new THREE.BoxGeometry(1.45,.055,.04),std(0xffffff,.5),x,y,-1.96));});
+  decor(mesh(new THREE.BoxGeometry(1.9,.12,.24),std(0xe8c493,.7),x,1.82,-1.95));
+  // 前景书架（侧面朝向展廊）
+  var shelf=new THREE.Group();shelf.position.set(dir*5.05,0,1.7);
+  shelf.rotation.y=dir*-.5;gallery.add(shelf);
+  var wood=std(0xb9834f,.75);
+  [[-.78,1.1],[.78,1.1]].forEach(function(q){
+   var m=mesh(new THREE.BoxGeometry(.09,2.2,.4),wood,q[0],q[1],0);m.castShadow=false;shelf.add(m);});
+  [2.24,.05].forEach(function(y){
+   var m=mesh(new THREE.BoxGeometry(1.65,.09,.42),wood,0,y,0);m.castShadow=false;shelf.add(m);});
+  var cols=[0xff8a5c,0x5aa9e6,0xffc94d,0x6fd3a7,0xff9fb2,0x9b8cf2,0x4fc3c7];
+  [.62,1.22,1.82].forEach(function(y,row){
+   var board=mesh(new THREE.BoxGeometry(1.52,.06,.38),wood,0,y-.32,0);
+   board.castShadow=false;shelf.add(board);
+   var bx=-.68;
+   while(bx<.6){
+    var bw=.07+((bx*89+row*29)%10)/140,bh=.4+((bx*53+row*11)%10)/60;
+    var bk=mesh(new THREE.BoxGeometry(bw,bh,.26),std(cols[Math.abs(Math.round(bx*19)+row*3)%7],.8),
+     bx+bw/2,y-.29+bh/2,.02);
+    bk.castShadow=false;shelf.add(bk);bx+=bw+.016;}});
+ });
+})();
 
 /* ---------- 展品一：吉祥物猫头鹰 ---------- */
 var owlMats={body:std(0x5aa9e6,.6),wing:std(0x3f8fd2,.6)};
@@ -5313,7 +5431,7 @@ renderer.domElement.addEventListener('pointerup',function(e){
 
 /* ---------- 主循环 ---------- */
 function resize(){renderer.setSize(innerWidth,innerHeight);
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth/innerHeight<1?62:44;camera.updateProjectionMatrix();
  renderer.shadowMap.needsUpdate=true;}
 addEventListener('resize',resize);resize();
 applyScheme(0);
