@@ -4796,7 +4796,7 @@ var archCols=[0xbfe0ff,0xffd3a1,0xbde8cd];
 [-3.25,0,3.25].forEach(function(x,i){
  var a=mesh(new THREE.ShapeGeometry(archShape(2.92,5.35),32),std(archCols[i],.95),x,.24,-2.15);
  a.castShadow=false;gallery.add(a);
- var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0xe2cda9,.95),x,.24,-2.13);
+ var b=mesh(new THREE.ShapeGeometry(archShape(2.58,5.05),32),std(0xa9c2d4,.95),x,.24,-2.13);
  b.castShadow=false;gallery.add(b);});
 
 var bannerTex=canvasTex(1024,190,function(g,w,h){
@@ -5335,7 +5335,7 @@ var DATA=[
   meta:'材质：陶瓷质感 · 容量：约 350ml<br>工艺：贴图绘制 + 亮面釉感'}];
 var exhibits=[];
 DATA.forEach(function(d,i){
- var ped=mesh(new THREE.RoundedBoxGeometry(1.85,d.ped,1.85,4,.06),std(0xffffff,.75),d.x,.24+d.ped/2,0);
+ var ped=mesh(new THREE.RoundedBoxGeometry(1.85,d.ped,1.85,4,.06),std(0xe0cda6,.75),d.x,.24+d.ped/2,0);
  gallery.add(ped);
  var top=mesh(new THREE.CylinderGeometry(.98,.98,.09,48),std(d.accent,.55),d.x,.24+d.ped+.045,0);
  gallery.add(top);
